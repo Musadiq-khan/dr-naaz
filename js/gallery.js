@@ -38,7 +38,7 @@ var galleryData = [
     title: 'Meemu Dhiggaru',
     images: [
       { src: 'gallery_photos/meemu/meemu-dhiggaru2.jpg', alt: 'meemu dhiggaru importance of keeping active for positive mental health' },
-      { src: 'gallery_photos/meemu/Meemu-Dhiggaru.jpg', alt: 'meemu dhiggaru' },
+      { src: 'gallery_photos/meemu/meemu-dhiggaru.jpg', alt: 'meemu dhiggaru' },
       { src: 'gallery_photos/meemu/meemu-dhiggaru-workshop.jpg', alt: 'meemu dhiggaru a workshop for teachers on how they can further support special needs children' },
       { src: 'gallery_photos/meemu/meemu-dhiggaru-awareness.jpg', alt: 'meemu dhiggaru creating mental health awareness' },
       { src: 'gallery_photos/meemu/meemu-dhiggaru-students.jpg', alt: 'meemu dhiggaru the students said they have gained knowledge about mental health issues' },
