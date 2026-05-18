@@ -221,8 +221,8 @@ body.lightbox-open #gallery-main {
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
 
-    /* Let browser own horizontal swipes */
-    touch-action: pan-x;
+    /* Let browser own horizontal AND vertical swipes */
+    touch-action: pan-x pan-y;
     cursor: default;
 
     /* Visual padding so first/last cards have breathing room */

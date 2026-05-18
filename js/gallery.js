@@ -295,7 +295,7 @@ var scheduleRender = function (state) {
 var resetTrackForMobile = function (state) {
   if (state.rafId !== null) { cancelAnimationFrame(state.rafId); state.rafId = null; }
   state.el.style.transform = 'translateX(0%)';
-  state.el.style.touchAction = 'pan-x';
+  state.el.style.touchAction = 'pan-x pan-y';
   state.targetPercentage = state.currentPercentage = state.prevPercentage = 0;
   var imgs = state.el.getElementsByClassName('image');
   for (var k = 0; k < imgs.length; k++) { imgs[k].style.objectPosition = ''; }
