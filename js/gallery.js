@@ -121,9 +121,9 @@ var galleryData = [
       { src: 'gallery_photos/conferences/i-cncnc-conference.jpg', alt: 'attended the i-cncnc conference' },
       { src: 'gallery_photos/conferences/panelist-i-cncnc.jpg', alt: 'panelists at the 1st i-cncnc conference' },
       { src: 'gallery_photos/attendee/celebrating-mipstar.jpg', alt: 'celebrating the launch of the mipstar' },
-      { src: 'gallery_photos/chief guest/staff.jpg', alt: 'as a chief guest for a mps staff recreational activity' },
-      { src: 'gallery_photos/chief guest/radio.jpg', alt: 'guest speaker at maldives national radio station, dhivedi raajjeyge adu, on mental health issues 2026' },
-      { src: 'gallery_photos/chief guest/giving-awards.jpg', alt: 'honouring psychology award winners of villa college by mipstar' },
+      { src: 'gallery_photos/chief-guest/staff.jpg', alt: 'as a chief guest for a mps staff recreational activity' },
+      { src: 'gallery_photos/chief-guest/radio.jpg', alt: 'guest speaker at maldives national radio station, dhivedi raajjeyge adu, on mental health issues 2026' },
+      { src: 'gallery_photos/chief-guest/giving-awards.jpg', alt: 'honouring psychology award winners of villa college by mipstar' },
       { src: 'gallery_photos/attendee/islands-service.jpg', alt: 'ha dhidhoo taking my services to the islands' }
     ]
   },
