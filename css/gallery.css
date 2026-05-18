@@ -45,7 +45,7 @@ body {
   display: flex;
   gap: 4vmin;
   position: relative;
-  left: 50%;
+  left: 20%;
   transform: translateX(0%);
   will-change: transform;
   user-select: none;
@@ -59,15 +59,41 @@ body {
 }
 
 /* Staggered entrance delays */
-.image-track:nth-child(1)  { transition-delay: 0s; }
-.image-track:nth-child(2)  { transition-delay: 0.08s; }
-.image-track:nth-child(3)  { transition-delay: 0.16s; }
-.image-track:nth-child(4)  { transition-delay: 0.24s; }
-.image-track:nth-child(5)  { transition-delay: 0.32s; }
-.image-track:nth-child(6)  { transition-delay: 0.40s; }
-.image-track:nth-child(7)  { transition-delay: 0.48s; }
-.image-track:nth-child(8)  { transition-delay: 0.56s; }
-.image-track:nth-child(9)  { transition-delay: 0.64s; }
+.image-track:nth-child(1) {
+  transition-delay: 0s;
+}
+
+.image-track:nth-child(2) {
+  transition-delay: 0.08s;
+}
+
+.image-track:nth-child(3) {
+  transition-delay: 0.16s;
+}
+
+.image-track:nth-child(4) {
+  transition-delay: 0.24s;
+}
+
+.image-track:nth-child(5) {
+  transition-delay: 0.32s;
+}
+
+.image-track:nth-child(6) {
+  transition-delay: 0.40s;
+}
+
+.image-track:nth-child(7) {
+  transition-delay: 0.48s;
+}
+
+.image-track:nth-child(8) {
+  transition-delay: 0.56s;
+}
+
+.image-track:nth-child(9) {
+  transition-delay: 0.64s;
+}
 
 /* Visible state — triggered by IntersectionObserver */
 .image-track.visible {
@@ -79,7 +105,7 @@ body {
 }
 
 /* IMAGE CARDS */
-.image-track > .image {
+.image-track>.image {
   width: 34vmin;
   height: 48vmin;
   object-fit: cover;
@@ -91,7 +117,7 @@ body {
   flex-shrink: 0;
 }
 
-.image-track > .image:hover {
+.image-track>.image:hover {
   transform: scale(1.03);
   filter: brightness(1.05);
 }
@@ -182,12 +208,14 @@ body.lightbox-open #gallery-main {
     /* Remove the desktop centering hack */
     position: static;
     left: auto;
-    transform: translateX(0) !important; /* reset any JS transform */
+    transform: translateX(0) !important;
+    /* reset any JS transform */
 
     /* Native horizontal scroll */
     overflow-x: scroll;
     overflow-y: hidden;
-    -webkit-overflow-scrolling: touch; /* iOS momentum */
+    -webkit-overflow-scrolling: touch;
+    /* iOS momentum */
 
     /* Scroll snap */
     scroll-snap-type: x mandatory;
@@ -205,8 +233,10 @@ body.lightbox-open #gallery-main {
     gap: 4vw;
 
     /* Hide scrollbar — keeps the UI clean */
-    scrollbar-width: none;       /* Firefox */
-    -ms-overflow-style: none;    /* IE / Edge */
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+    /* IE / Edge */
   }
 
   /* Hide WebKit scrollbar */
@@ -215,7 +245,7 @@ body.lightbox-open #gallery-main {
   }
 
   /* Card sizing for mobile */
-  .image-track > .image {
+  .image-track>.image {
     width: 72vw;
     height: 90vw;
     object-position: center center;
@@ -230,7 +260,7 @@ body.lightbox-open #gallery-main {
   }
 
   /* Disable hover scale — not useful on touch */
-  .image-track > .image:hover {
+  .image-track>.image:hover {
     transform: none;
     filter: none;
   }
@@ -254,7 +284,7 @@ body.lightbox-open #gallery-main {
     gap: 10vw;
   }
 
-  .image-track > .image {
+  .image-track>.image {
     width: 80vw;
     height: 100vw;
   }

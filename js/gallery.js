@@ -47,7 +47,6 @@ var galleryData = [
     ]
   },
 
-  /* ── ROW 2 ─────────────────────────────────────────────────── */
   {
     title: 'Hirilandhoo community development program',
     images: [
@@ -61,9 +60,8 @@ var galleryData = [
     ]
   },
 
-  /* ── ROW 3 ─────────────────────────────────────────────────── */
   {
-    title: 'Trainings and Workshops',
+    title: 'Trainings',
     images: [
       { src: 'gallery_photos/training-and-workshop/ba atoll fulhadhoo.jpg', alt: 'Ba Atoll Fulhadhoo and interactive session on mental health issues' },
       { src: 'gallery_photos/training-and-workshop/baa atoll kihaadhoo.jpg', alt: 'baa atoll kihaadhoo interactive session on mental health issues' },
@@ -73,6 +71,12 @@ var galleryData = [
       { src: 'gallery_photos/training-and-workshop/baa eydhafushi2.jpg', alt: 'Baa Eydhafushi creating mental health awareness' },
       { src: 'gallery_photos/training-and-workshop/gdh fiyoari.jpg', alt: 'Gdh Fiyoari the training content went to our head and heart' },
       { src: 'gallery_photos/training-and-workshop/gdh fiyoree.jpg', alt: 'Gdh Fiyoree a training on mental health awareness' },
+    ]
+  },
+
+  {
+    title: 'Workshops',
+    images: [
       { src: 'gallery_photos/training-and-workshop/gdh thinadhoo.jpg', alt: 'Gdh Thinadhoo A workshop on mental health awareness for teachers' },
       { src: 'gallery_photos/training-and-workshop/hulhumale.jpg', alt: 'Hulhumale creating awareness on mental health and distrubuting my books 2022' },
       { src: 'gallery_photos/training-and-workshop/s feydhoo.jpg', alt: 'S feydhoo A workshop on mental health awareness' },
@@ -81,85 +85,114 @@ var galleryData = [
       { src: 'gallery_photos/training-and-workshop/sh kanditheemu2.jpg', alt: 'Sh Kanditheemu A mental health awareness workshop' },
       { src: 'gallery_photos/training-and-workshop/sh kanitheemu workshop.jpg', alt: 'sh kanitheemu a workshop for parents' },
       { src: 'gallery_photos/training-and-workshop/th thimarafush.jpg', alt: 'Th Thimarafushi A workshop for teacher on mental health awareness' }
-
     ]
   },
 
-  /* ── ROW 4 ─────────────────────────────────────────────────── */
+
   {
-    title: 'Media & Public Education',
+    title: 'Guest Speaker and Honouring ',
     images: [
-      { id: '1470071459604-3b5ec3a7fe05', alt: 'Waterfall in tropical forest' },
-      { id: '1501854140801-50d01698950b', alt: 'Aerial view of coastline' },
-      { id: '1464822759023-fed622ff2c3b', alt: 'Dramatic sky over field' },
-      { id: '1518495973542-4542c06a5843', alt: 'Silhouette against sunset' },
-      { id: '1477346611705-65d1883cee1e', alt: 'Snow covered pine trees' },
-      { id: '1509316975850-ff9c5deb0cd9', alt: 'Autumn leaves close-up' }
+      { src: 'gallery_photos/chief guest/welcome by th vandhoo.jpg', alt: 'a warm welcome by the th vandhoo' },
+      { src: 'gallery_photos/chief guest/welcome by ha thuraakunu.jpg', alt: 'A warm welcome by ha thuraakunu island council and WDC members' },
+      { src: 'gallery_photos/chief guest/tv show.jpg', alt: 'guest speaker of a tv show' },
+      { src: 'gallery_photos/chief guest/welcomed by ha dhidhoo wdc members.jpg', alt: 'being welcomed by ha dhidhoo wdc members' },
+      { src: 'gallery_photos/chief guest/welcomed by student.jpg', alt: 'being welcomed by noonu atoll school student' },
+      { src: 'gallery_photos/chief guest/mps chief guest.jpg', alt: 'honoured to be chief guest for a recreational activity of mps' },
+      { src: 'gallery_photos/chief guest/himmafushi drc.jpg', alt: 'recieved at himafushi DRC' },
+      { src: 'gallery_photos/chief guest/recognising.jpg', alt: 'recognising my volunteering of training for mps in kulhudhuhfushi' },
+      { src: 'gallery_photos/chief guest/distributing.jpg', alt: 'Th Thimarafushi Honored to distribute the awards' }
     ]
   },
 
-  /* ── ROW 5 ─────────────────────────────────────────────────── */
   {
-    title: 'Training & Workshops',
     images: [
-      { id: '1472214103451-9374bd1c798e', alt: 'Lavender field at dusk' },
-      { id: '1433086966358-54859d0ed716', alt: 'Northern lights over lake' },
-      { id: '1494500764479-0c8f2919a3d8', alt: 'Night city skyline' },
-      { id: '1476842634003-7dcca8f832de', alt: 'Rainbow over green hills' },
-      { id: '1497436072909-60f360e1d4b1', alt: 'Turquoise mountain lake' },
-      { id: '1504701954957-2010ec3bcec1', alt: 'City bridge at twilight' }
+      { src: 'gallery_photos/attendee/manchester.jpg', alt: 'at zachonis building the university of manchester' },
+      { src: 'gallery_photos/attendee/mental health congress.jpg', alt: 'attended the world mental health congress london 2022' },
+      { src: 'gallery_photos/attendee/run.jpg', alt: 'celebrating world mental health day by a run organized by mipstar' },
+      { src: 'gallery_photos/attendee/londonuk.jpg', alt: 'making presentation in london uk' },
+      { src: 'gallery_photos/attendee/run2.jpg', alt: 'mental health run organised by my institute' },
+      { src: 'gallery_photos/attendee/colombo.jpg', alt: 'senior lecturer at cirp colombo a photo from classroom' },
+      { src: 'gallery_photos/attendee/babcp.jpg', alt: 'attended babcp' },
+          ]
+  },
+
+  {
+    images: [
+      { src: 'gallery_photos/conferences/i-cncnc conference.jpg', alt: 'attended the i-cncnc conference' },
+      { src: 'gallery_photos/conferences/panelist i-cncnc.jpg', alt: 'panelists at the 1st i-cncnc conference' },
+      { src: 'gallery_photos/attendee/celebrating mipstar.jpg', alt: 'celebrating the launch of the mipstar' },
+      { src: 'gallery_photos/chief guest/staff.jpg', alt: 'as a chief guest for a mps staff recreational activity' },
+      { src: 'gallery_photos/chief guest/radio.jpg', alt: 'guest speaker at maldives national radio station, dhivedi raajjeyge adu, on mental health issues 2026' },
+      { src: 'gallery_photos/chief guest/giving awards.jpg', alt: 'honouring psychology award winners of villa college by mipstar' },
+      { src: 'gallery_photos/attendee/islands service.jpg', alt: 'ha dhidhoo taking my services to the islands' }
     ]
   },
 
-  /* ── ROW 6 ─────────────────────────────────────────────────── */
   {
-    title: 'Awards & Recognition',
+    title: 'Awards and Recognition',
     images: [
-      { id: '1490682143684-14369e18dce8', alt: 'Foggy morning lakeside' },
-      { id: '1502082553048-f009c37129b9', alt: 'Misty mountain peaks' },
-      { id: '1500382017468-9049fed747ef', alt: 'Sandy desert dunes' },
-      { id: '1521737604893-d14cc237f11d', alt: 'Team collaboration around a table' },
-      { id: '1544717305-2782549b5136', alt: 'Portrait in warm natural light' },
-      { id: '1492724441997-5dc865305da7', alt: 'Creative studio workspace' }
+      { src: 'gallery_photos/awards/superlative services.jpeg', alt: 'awarded in appreciation of superlative services on "mental health and wellbeing" by npdp officers' },
+      { src: 'gallery_photos/awards/student session.jpeg', alt: 'awarded for conducting sessions for students and parents' },
+      { src: 'gallery_photos/awards/srilankan award.jpeg', alt: 'awarded by the srilankan community' },
+      { src: 'gallery_photos/awards/mips.jpeg', alt: 'awarded by maldives institute for psychological services, training and research'},
+      { src: 'gallery_photos/awards/maldives police service.jpeg', alt: 'in recognition of valuterring in facilitating mental health and wellbeing program for officers'},
+      { src: 'gallery_photos/awards/kulhudhuffushi police award.jpeg', alt: 'psychological first aid and work life balance' }            
     ]
   },
 
-  /* ── ROW 7 ─────────────────────────────────────────────────── */
   {
-    title: 'Research & Publications',
     images: [
-      { id: '1507525428034-b723cf961d3e', alt: 'Ocean waves at golden hour' },
-      { id: '1470770841072-f978cf4d019e', alt: 'Misty forest and lake' },
-      { id: '1501785888041-af3ef285b470', alt: 'Snowy mountain range panorama' },
-      { id: '1491553895911-0055eca6402d', alt: 'Desert road under dramatic sky' },
-      { id: '1500534314209-a25ddb2bd429', alt: 'Field landscape with clouds' },
-      { id: '1506744038136-46273834b3fb', alt: 'Autumn forest pathway' }
+      { src: 'gallery_photos/awards/kulhudhuffushi hospital.jpeg', alt: 'awarded for conducting stress management for the staff of the kulhudhuffushi regional hospital'},
+      { src: 'gallery_photos/awards/ipcpap lanka.jpeg', alt: 'helping towards the needy community'},
+      { src: 'gallery_photos/awards/hirilandhoo award.jpeg', alt: 'guiding hirilandhoo community'},
+      { src: 'gallery_photos/awards/emdr.jpeg', alt: 'emdr therapy and coaching by natuional councelling soiety'},
+      { src: 'gallery_photos/awards/awards.jpeg', alt: 'maldivian award on psychology'}
     ]
   },
 
-  /* ── ROW 8 ─────────────────────────────────────────────────── */
   {
-    title: 'MIPSTAR & ADAPTS',
+    title: 'Students',
     images: [
-      { id: '1519681393784-d120267933ba', alt: 'Starry mountain night' },
-      { id: '1475924156734-496f6cac6ec1', alt: 'Calm lake reflection' },
-      { id: '1490730141103-6cac27aaab94', alt: 'Tropical green canopy' },
-      { id: '1441974231531-c6227db76b6e', alt: 'Lush forest interior' },
-      { id: '1505228395891-9a51e7e86bf6', alt: 'Pier extending into calm sea' },
-      { id: '1469474968028-56623f02e42e', alt: 'Canyon rock formations' }
+      { src: 'gallery_photos/student/signing life plan.jpg', alt: 'th thimarafushi students wanted me to sign their life plan document'},
+      { src: 'gallery_photos/student/baa dharavandhoo.jpg', alt: 'helping students at ba dharavandhoo'},
+      { src: 'gallery_photos/student/noonu atoll student.jpg', alt: 'creating mental health awareness for noonu atoll school students'},
+      { src: 'gallery_photos/student/kandoodhoo student.jpg', alt: 'the kandoodhoo students made a life plan to remain in positive mental health'},
+      { src: 'gallery_photos/student/student mental.jpg', alt: 'moving the hearts and minds of young people and helping them realise the importance of being mentally fit and healthy' }
+      
     ]
   },
 
-  /* ── ROW 9 ─────────────────────────────────────────────────── */
   {
-    title: 'Life & Legacy',
+    title: 'Parents and Teachers',
     images: [
-      { id: '1465146344425-f00d5f5c8f07', alt: 'Wide open meadow' },
-      { id: '1470071459604-3b5ec3a7fe05', alt: 'Waterfall in tropical forest' },
-      { id: '1501854140801-50d01698950b', alt: 'Aerial view of coastline' },
-      { id: '1464822759023-fed622ff2c3b', alt: 'Dramatic sky over field' },
-      { id: '1518495973542-4542c06a5843', alt: 'Silhouette against sunset' },
-      { id: '1477346611705-65d1883cee1e', alt: 'Snow covered pine trees' }
+      { src: 'gallery_photos/for-parents-and-teachers/kulhudhuhfushi program.jpg', alt: 'hdh kulhudhufushi training program' },
+      { src: 'gallery_photos/for-parents-and-teachers/atoll benefit.jpg', alt: 'noonu atoll a raised hand means they benefitted from the training' },
+      { src: 'gallery_photos/for-parents-and-teachers/kandoodhoo parents.jpg', alt: 'Th Kandhoodhoo parents say the mental health workshop content will remain in their hearts' },
+      { src: 'gallery_photos/for-parents-and-teachers/kinbdihoo parents.jpg', alt: 'Th Kinbdihoo parents will remain mindful of the mental health issues of their children' },
+      { src: 'gallery_photos/for-parents-and-teachers/kinbidhoo parents.jpg', alt: 'Th Kinbidhoo parents will keep mental health issues close to their heart' },
+      { src: 'gallery_photos/for-parents-and-teachers/vandhoo parents.jpg', alt: 'Th Vandhoo creating awareness on mental health issues' },
+      { src: 'gallery_photos/for-parents-and-teachers/vandhoo parents2.jpg', alt: 'Th Vandhoo parents says mental health remains close in their hearts' }
+    ]
+  },
+
+  {   
+    title: 'Alumni and Guiding Lights',
+    images: [ 
+      { src: 'gallery_photos/alumni/dcs student.jpg', alt: 'student of dcs giving lectuer to the new dcs students'},
+      { src: 'gallery_photos/alumni/banjara academy.jpg', alt: 'lecture at banjara academy for dcs students 2026'},
+      { src: 'gallery_photos/alumni/banjara academy2.jpg', alt: 'banjara academy bangalore' },
+      { src: 'gallery_photos/alumni/first work place.jpg', alt: 'DRC Himmafushi was my first place of work in 2020' },
+      { src: 'gallery_photos/teachs/nimhans.jpg', alt: 'spoke to students posted at family psychiatry unit nimhans about my journey in maldives in this profession'}      
+      ]    
+  },
+  {
+    images: [
+      { src: 'gallery_photos/teachs/dr darshan.jpg', alt: 'maldivian award on psychology' },
+      { src: 'gallery_photos/teachs/anishah shah.jpg', alt: 'with my teacher of psychology' },
+      { src: 'gallery_photos/teachs/prof suman.jpg', alt: 'With my Mphil Clinincal Psychology supervisor Prof Suman'},
+      { src: 'gallery_photos/teachs/gillian haddock.jpg', alt: 'With my Phd Supervisor Professor Gillian Haddock at The University of Manchester' },
+      { src: 'gallery_photos/teachs/prathima murty.jpg', alt: 'With Prof Prathima Murthy my Professor in Mphil and International Consultant for RSA drug abuse Maldives' },
+      { src: 'gallery_photos/teachs/prof romate john.jpg', alt: 'With Professor Romate John who was my supervisor of my Msc Clinical Psychology Bangalore University' }
     ]
   }
 ];
