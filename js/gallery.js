@@ -92,15 +92,15 @@ var galleryData = [
   {
     title: 'Guest Speaker and Honouring ',
     images: [
-      { src: 'gallery_photos/chief guest/welcome-by-th-vandhoo.jpg', alt: 'a warm welcome by the th vandhoo' },
-      { src: 'gallery_photos/chief guest/welcome-by-ha-thuraakunu.jpg', alt: 'A warm welcome by ha thuraakunu island council and WDC members' },
-      { src: 'gallery_photos/chief guest/tv-show.jpg', alt: 'guest speaker of a tv show' },
-      { src: 'gallery_photos/chief guest/welcomed-by-ha-dhidhoo-wdc-members.jpg', alt: 'being welcomed by ha dhidhoo wdc members' },
-      { src: 'gallery_photos/chief guest/welcomed-by-student.jpg', alt: 'being welcomed by noonu atoll school student' },
-      { src: 'gallery_photos/chief guest/mps-chief-guest.jpg', alt: 'honoured to be chief guest for a recreational activity of mps' },
-      { src: 'gallery_photos/chief guest/himmafushi-drc.jpg', alt: 'recieved at himafushi DRC' },
-      { src: 'gallery_photos/chief guest/recognising.jpg', alt: 'recognising my volunteering of training for mps in kulhudhuhfushi' },
-      { src: 'gallery_photos/chief guest/distributing.jpg', alt: 'Th Thimarafushi Honored to distribute the awards' }
+      { src: 'gallery_photos/chief-guest/welcome-by-th-vandhoo.jpg', alt: 'a warm welcome by the th vandhoo' },
+      { src: 'gallery_photos/chief-guest/welcome-by-ha-thuraakunu.jpg', alt: 'A warm welcome by ha thuraakunu island council and WDC members' },
+      { src: 'gallery_photos/chief-guest/tv-show.jpg', alt: 'guest speaker of a tv show' },
+      { src: 'gallery_photos/chief-guest/welcomed-by-ha-dhidhoo-wdc-members.jpg', alt: 'being welcomed by ha dhidhoo wdc members' },
+      { src: 'gallery_photos/chief-guest/welcomed-by-student.jpg', alt: 'being welcomed by noonu atoll school student' },
+      { src: 'gallery_photos/chief-guest/mps-chief-guest.jpg', alt: 'honoured to be chief guest for a recreational activity of mps' },
+      { src: 'gallery_photos/chief-guest/himmafushi-drc.jpg', alt: 'recieved at himafushi DRC' },
+      { src: 'gallery_photos/chief-guest/recognising.jpg', alt: 'recognising my volunteering of training for mps in kulhudhuhfushi' },
+      { src: 'gallery_photos/chief-guest/distributing.jpg', alt: 'Th Thimarafushi Honored to distribute the awards' }
     ]
   },
 
