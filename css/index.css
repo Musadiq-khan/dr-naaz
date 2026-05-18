@@ -49,15 +49,6 @@
   z-index: 3;
 }
 
-.hero-line {
-  font-size: .65rem;
-  font-weight: 300;
-  letter-spacing: .4em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 36px;
-}
-
 .hero-h1 {
   font-family: 'EB Garamond', serif;
   font-size: clamp(5rem, 10vw, 11rem);
