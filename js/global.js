@@ -105,4 +105,77 @@
     }
   }
 
+
+  /* ----------------------------------------------------------------
+     3. Swipe-to-Navigate (mobile only)
+        Swipe LEFT  → next page   |   Swipe RIGHT → previous page
+        Conflict guard: swipes that START inside .image-track are
+        ignored so gallery horizontal scroll works uninterrupted.
+  ---------------------------------------------------------------- */
+  (function () {
+    var PAGES = [
+      'index.html',
+      'about.html',
+      'services.html',
+      'research.html',
+      'conferences.html',
+      'community.html',
+      'gallery.html',
+      'contact.html'
+    ];
+
+    var SWIPE_THRESHOLD = 75; /* minimum px to count as an intentional swipe */
+
+    /* Resolve current page filename from pathname */
+    function currentPage() {
+      var path = window.location.pathname;
+      var file = path.substring(path.lastIndexOf('/') + 1);
+      /* Root '/' or '' → treat as index.html */
+      if (!file || file === '') return 'index.html';
+      return file;
+    }
+
+    var touchStartX = 0;
+    var touchStartY = 0;
+    var swipeBlocked = false; /* true when the touch started inside a gallery track */
+
+    document.addEventListener('touchstart', function (e) {
+      /* Block immediately if touch is inside a gallery row track */
+      swipeBlocked = !!e.target.closest('.image-track');
+      if (swipeBlocked) return;
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+    }, { passive: true });
+
+    document.addEventListener('touchend', function (e) {
+      if (swipeBlocked) return;
+
+      var deltaX = e.changedTouches[0].clientX - touchStartX;
+      var deltaY = e.changedTouches[0].clientY - touchStartY;
+
+      /* Ignore if the gesture is more vertical than horizontal */
+      if (Math.abs(deltaY) > Math.abs(deltaX)) return;
+
+      /* Ignore if below distance threshold */
+      if (Math.abs(deltaX) < SWIPE_THRESHOLD) return;
+
+      var page = currentPage();
+      var idx  = PAGES.indexOf(page);
+      if (idx === -1) return; /* unknown page — do nothing */
+
+      if (deltaX < 0) {
+        /* Swipe LEFT → next page */
+        if (idx < PAGES.length - 1) {
+          window.location.href = PAGES[idx + 1];
+        }
+      } else {
+        /* Swipe RIGHT → previous page */
+        if (idx > 0) {
+          window.location.href = PAGES[idx - 1];
+        }
+      }
+    }, { passive: true });
+  }());
+
 })();
+
