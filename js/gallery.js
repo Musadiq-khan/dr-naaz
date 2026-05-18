@@ -118,7 +118,7 @@ var galleryData = [
 
   {
     images: [
-      { src: 'gallery_photos/conferences/I-CNCNC-conference.jpg', alt: 'attended the i-cncnc conference' },
+      { src: 'gallery_photos/conferences/I-CNCNC-Conference.jpg', alt: 'attended the i-cncnc conference' },
       { src: 'gallery_photos/conferences/panelist-i-cncnc.jpg', alt: 'panelists at the 1st i-cncnc conference' },
       { src: 'gallery_photos/attendee/celebrating-mipstar.jpg', alt: 'celebrating the launch of the mipstar' },
       { src: 'gallery_photos/chief-guest/staff.jpg', alt: 'as a chief guest for a mps staff recreational activity' },
