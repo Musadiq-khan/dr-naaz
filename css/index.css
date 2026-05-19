@@ -224,7 +224,7 @@
 @media (max-width: 900px) {
   #hero {
     padding: 0 6vw;
-    background-position: center top;
+    background-position: 44% top;
   }
 
   .hero-stats {
