@@ -231,6 +231,17 @@ var createImageNode = function (data, isEager) {
 /* ---- Build rows from galleryData ---- */
 var trackStates = [];
 
+var createNavButton = function (direction, title) {
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'gallery-nav-btn ' + direction;
+  btn.setAttribute('aria-label', (direction === 'prev' ? 'Scroll left in ' : 'Scroll right in ') + title);
+  btn.innerHTML = direction === 'prev'
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>';
+  return btn;
+};
+
 for (var r = 0; r < galleryData.length; r++) {
   var rowConfig = galleryData[r];
 
@@ -241,6 +252,12 @@ for (var r = 0; r < galleryData.length; r++) {
   titleEl.className = 'row-title';
   titleEl.textContent = rowConfig.title;
   rowEl.appendChild(titleEl);
+
+  var trackWrap = document.createElement('div');
+  trackWrap.className = 'track-wrap';
+
+  var prevBtn = createNavButton('prev', rowConfig.title);
+  var nextBtn = createNavButton('next', rowConfig.title);
 
   var trackEl = document.createElement('div');
   trackEl.className = 'image-track';
@@ -253,11 +270,15 @@ for (var r = 0; r < galleryData.length; r++) {
     frag.appendChild(createImageNode(rowImages[i], isEager));
   }
   trackEl.appendChild(frag);
-  rowEl.appendChild(trackEl);
+  trackWrap.appendChild(prevBtn);
+  trackWrap.appendChild(trackEl);
+  trackWrap.appendChild(nextBtn);
+  rowEl.appendChild(trackWrap);
   galleryMain.appendChild(rowEl);
 
   trackStates.push({
-    el: trackEl, dragged: false, pointerDownAt: 0,
+    el: trackEl, prevBtn: prevBtn, nextBtn: nextBtn,
+    dragged: false, pointerDownAt: 0,
     prevPercentage: 0, targetPercentage: 0, currentPercentage: 0,
     rafId: null, scrollRafId: null
   });
@@ -301,6 +322,41 @@ var resetTrackForMobile = function (state) {
   for (var k = 0; k < imgs.length; k++) { imgs[k].style.objectPosition = ''; }
 };
 
+/* ---- Button scroll helper ---- */
+var DESKTOP_STEP_PCT = 25;
+
+var updateNavButtons = function (state) {
+  if (!state.prevBtn || !state.nextBtn) return;
+  if (isMobile()) {
+    var track = state.el;
+    var maxScroll = track.scrollWidth - track.clientWidth;
+    state.prevBtn.disabled = track.scrollLeft <= 2;
+    state.nextBtn.disabled = maxScroll <= 2 || track.scrollLeft >= maxScroll - 2;
+  } else {
+    state.prevBtn.disabled = state.targetPercentage >= -0.01;
+    state.nextBtn.disabled = state.targetPercentage <= -99.99;
+  }
+};
+
+var scrollTrackBy = function (state, direction) {
+  /* direction: -1 = next (scroll right), +1 = prev (scroll left) */
+  if (isMobile()) {
+    var delta = state.el.clientWidth * 0.75 * -direction;
+    state.el.scrollBy({ left: delta, behavior: 'smooth' });
+    return;
+  }
+  state.targetPercentage = clamp(state.targetPercentage + (direction * DESKTOP_STEP_PCT), -100, 0);
+  state.prevPercentage = state.targetPercentage;
+  scheduleRender(state);
+  updateNavButtons(state);
+};
+
+trackStates.forEach(function (state) {
+  state.prevBtn.addEventListener('click', function () { scrollTrackBy(state, 1); });
+  state.nextBtn.addEventListener('click', function () { scrollTrackBy(state, -1); });
+  updateNavButtons(state);
+});
+
 /* ---- Drag listeners (desktop only) ---- */
 var activeState = null;
 
@@ -317,6 +373,7 @@ window.addEventListener('pointerup', function () {
   if (!activeState) return;
   activeState.pointerDownAt = 0;
   activeState.prevPercentage = activeState.targetPercentage;
+  updateNavButtons(activeState);
   activeState = null;
 });
 
@@ -327,6 +384,7 @@ window.addEventListener('pointermove', function (e) {
   var pct = (delta / (window.innerWidth / 2)) * -100;
   activeState.targetPercentage = clamp(activeState.prevPercentage + pct, -100, 0);
   scheduleRender(activeState);
+  updateNavButtons(activeState);
 });
 
 /* ================================================================
@@ -352,6 +410,7 @@ trackStates.forEach(function (state) {
       for (var j = 0; j < imgs.length; j++) {
         imgs[j].style.objectPosition = objectX + '% center';
       }
+      updateNavButtons(state);
     });
   }, { passive: true });
 });
@@ -361,6 +420,7 @@ var lastMobileState = isMobile();
 window.addEventListener('resize', function () {
   var nowMobile = isMobile();
   if (nowMobile && !lastMobileState) { trackStates.forEach(resetTrackForMobile); }
+  trackStates.forEach(updateNavButtons);
   lastMobileState = nowMobile;
 });
 

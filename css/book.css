@@ -1,0 +1,260 @@
+/* ================================================================
+   BOOK PAGE — Bleeding Doves of Paradise
+   ================================================================ */
+
+/* BOOK SHOWCASE (LIGHT SECTION) */
+#book-main {
+  background: var(--off-white);
+  color: var(--black);
+  padding: 100px 12vw;
+}
+
+.book-showcase {
+  display: grid;
+  grid-template-columns: minmax(260px, 400px) 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.book-cover-frame {
+  position: relative;
+  border: 1px solid rgba(0, 0, 0, .12);
+  background: var(--black);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .18);
+}
+
+.book-cover-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.book-info .sec-label {
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--accent-dark);
+  margin-bottom: 1rem;
+}
+
+.book-title {
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(2.6rem, 4.2vw, 4.2rem);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--black);
+  margin-bottom: 14px;
+}
+
+.book-title em {
+  font-style: italic;
+  color: var(--accent-dark);
+}
+
+.book-byline {
+  font-size: .78rem;
+  font-weight: 400;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: #555;
+  margin-bottom: 36px;
+}
+
+.book-synopsis p {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.28rem;
+  line-height: 1.75;
+  color: #222;
+  margin-bottom: 20px;
+}
+
+.book-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 32px;
+  margin: 36px 0 40px;
+  padding: 24px 0;
+  border-top: 1px solid rgba(0, 0, 0, .1);
+  border-bottom: 1px solid rgba(0, 0, 0, .1);
+}
+
+.book-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bm-label {
+  font-size: .68rem;
+  font-weight: 500;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: #555;
+}
+
+.bm-value {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.15rem;
+  color: var(--black);
+}
+
+.book-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.book-preorder-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.book-preorder-btn svg {
+  width: 16px;
+  height: 16px;
+  transition: transform .25s ease;
+}
+
+.book-preorder-btn:hover svg {
+  transform: translate(3px, -3px);
+}
+
+/* COVERS GALLERY (DARK SECTION) */
+#book-covers {
+  background: var(--black);
+  padding: 100px 12vw;
+}
+
+.covers-label {
+  font-size: 1.2rem;
+  font-weight: 900;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+
+.covers-title {
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 400;
+  color: var(--white);
+  margin-bottom: 56px;
+}
+
+.covers-title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.covers-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.9fr;
+  gap: 36px;
+  align-items: end;
+}
+
+.cover-card {
+  border: 1px solid rgba(255, 255, 255, .1);
+  background: #0f0f0f;
+  padding: 24px;
+}
+
+.cover-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cover-caption {
+  margin-top: 18px;
+  font-size: .7rem;
+  font-weight: 300;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.covers-cta {
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.covers-cta-text {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.35rem;
+  color: var(--off-white);
+}
+
+.covers-cta-text em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.btn-accent {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: .7rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  padding: 16px 36px;
+  background: var(--accent);
+  color: var(--black);
+  text-decoration: none;
+  font-weight: 500;
+  transition: background .3s, color .3s;
+  white-space: nowrap;
+}
+
+.btn-accent:hover {
+  background: var(--white);
+  color: var(--black);
+}
+
+.btn-accent svg {
+  width: 16px;
+  height: 16px;
+  transition: transform .25s ease;
+}
+
+.btn-accent:hover svg {
+  transform: translate(3px, -3px);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  #book-main {
+    padding: 80px 6vw;
+  }
+
+  .book-showcase {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .book-cover-frame {
+    max-width: 360px;
+  }
+
+  .book-meta {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  #book-covers {
+    padding: 80px 6vw;
+  }
+
+  .covers-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}

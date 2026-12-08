@@ -67,7 +67,7 @@
   }
 
   /* Inject nav — placeholder <div id="nav-placeholder"> in each page */
-  loadComponent('#nav-placeholder', 'components/nav.html', function () {
+  loadComponent('#nav-placeholder', 'components/nav.html?v=2', function () {
     highlightActiveLink();
     initMobileNav();
   });
@@ -76,35 +76,44 @@
   loadComponent('#footer-placeholder', 'components/footer.html');
 
   /* ----------------------------------------------------------------
-     2. Fade-In Observer
+     2. Smooth Fade-In / Slide-Up Observer (CORRECTED BATCH LOGIC)
   ---------------------------------------------------------------- */
-  var fadeEls = document.querySelectorAll('.fade-in');
-  if (fadeEls.length) {
-    /* Re-query after components load so dynamically injected elements
-       also get observed — use a short delay as a simple workaround.    */
-    var observeFades = function () {
-      var els = document.querySelectorAll('.fade-in:not(.visible)');
-      var obs = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry, i) {
-          if (entry.isIntersecting) {
-            entry.target.style.animationDelay = (i * 0.08) + 's';
-            entry.target.classList.add('visible');
-          }
-        });
-      }, { threshold: 0.12 });
-      els.forEach(function (el) { obs.observe(el); });
-    };
-
-    if ('IntersectionObserver' in window) {
-      observeFades();
-    } else {
-      /* Fallback: show immediately */
+  (function () {
+    if (!('IntersectionObserver' in window)) {
       document.querySelectorAll('.fade-in').forEach(function (el) {
         el.classList.add('visible');
       });
+      return;
     }
-  }
 
+    var observer = new IntersectionObserver(function (entries) {
+      var batchIndex = 0;
+
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+
+        var el = entry.target;
+        el.style.willChange = 'opacity, transform';
+        el.style.animationDelay = (Math.min(batchIndex, 3) * 0.045) + 's';
+        el.addEventListener('animationend', function () {
+          el.style.willChange = 'auto';
+        }, { once: true });
+        el.classList.add('visible');
+
+        observer.unobserve(el);
+        batchIndex++;
+      });
+    }, {
+      threshold: 0.01,
+      rootMargin: '0px 0px 40px 0px'
+    });
+
+    /* Observe immediately so above-the-fold elements animate without initial delay */
+    document.querySelectorAll('.fade-in:not(.visible)').forEach(function (el) {
+      observer.observe(el);
+    });
+
+  }());
 
   /* ----------------------------------------------------------------
      3. Swipe-to-Navigate (mobile only)
@@ -118,6 +127,7 @@
       'about.html',
       'services.html',
       'research.html',
+      'book.html',
       'conferences.html',
       'community.html',
       'gallery.html',
@@ -177,5 +187,63 @@
     }, { passive: true });
   }());
 
-})();
+  /* ----------------------------------------------------------------
+     4. Book Launch Notification Popup
+        Shown on every page load except the book page itself.
+  ---------------------------------------------------------------- */
+  (function () {
+    if (!PAGE || PAGE === 'book') return;
 
+    var popup = document.createElement('aside');
+    popup.className = 'book-popup';
+    popup.setAttribute('role', 'dialog');
+    popup.setAttribute('aria-label', 'New book announcement');
+    popup.innerHTML =
+      '<button type="button" class="book-popup-close" aria-label="Dismiss notification">&times;</button>' +
+      '<a href="book" class="book-popup-cover" tabindex="-1">' +
+        '<img src="gallery_photos/book/bleeding-doves-front-cover.jpeg" alt="Bleeding Doves of Paradise book cover" decoding="async">' +
+      '</a>' +
+      '<div class="book-popup-body">' +
+        '<div class="book-popup-label">New Book Launch</div>' +
+        '<div class="book-popup-title">Bleeding Doves <em>of Paradise</em></div>' +
+        '<p class="book-popup-text">Hey, this is my new book! Click here to check it out.</p>' +
+        '<a href="book" class="book-popup-cta">Check It Out &rarr;</a>' +
+      '</div>';
+
+    document.body.appendChild(popup);
+
+    var closePopup = function () {
+      if (!popup.classList.contains('open') || popup.classList.contains('closing')) return;
+      popup.classList.remove('open');
+      popup.classList.add('closing');
+
+      var removePopup = function () {
+        if (popup.parentNode) popup.parentNode.removeChild(popup);
+      };
+
+      popup.addEventListener('transitionend', function onEnd(e) {
+        if (e.target === popup && e.propertyName === 'transform') {
+          popup.removeEventListener('transitionend', onEnd);
+          removePopup();
+        }
+      });
+
+      setTimeout(removePopup, 550);
+    };
+
+    popup.querySelector('.book-popup-close').addEventListener('click', closePopup);
+
+    window.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && popup.classList.contains('open')) {
+        closePopup();
+      }
+    });
+
+    setTimeout(function () {
+      requestAnimationFrame(function () {
+        popup.classList.add('open');
+      });
+    }, 600);
+  }());
+
+})();
